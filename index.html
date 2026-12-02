@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob: mediastream:; connect-src 'self'">
+<title>TahtaKilit · Karekod okut</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; background: #000; color: #fff; font-family: -apple-system, "Segoe UI", Roboto, sans-serif; overflow: hidden; }
+  video { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .frame { position: fixed; inset: 0; display: grid; place-items: center; pointer-events: none; }
+  .frame div { width: 70vmin; height: 70vmin; border-radius: 24px; box-shadow: 0 0 0 100vmax rgba(0,0,0,.45); position: relative; }
+  .frame i { position: absolute; width: 18%; height: 18%; border: 5px solid #fff; }
+  .frame i:nth-child(1) { left: -3px; top: -3px; border-right: 0; border-bottom: 0; border-top-left-radius: 24px; }
+  .frame i:nth-child(2) { right: -3px; top: -3px; border-left: 0; border-bottom: 0; border-top-right-radius: 24px; }
+  .frame i:nth-child(3) { left: -3px; bottom: -3px; border-right: 0; border-top: 0; border-bottom-left-radius: 24px; }
+  .frame i:nth-child(4) { right: -3px; bottom: -3px; border-left: 0; border-top: 0; border-bottom-right-radius: 24px; }
+  .frame.ok i { border-color: #22c55e; }
+  .top { position: fixed; left: 0; right: 0; top: 0; padding: calc(12px + env(safe-area-inset-top)) 14px 12px; display: flex; gap: 8px; align-items: center; background: linear-gradient(#000c, #0000); }
+  .top b { flex: 1; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+  .top b span { width: 26px; height: 26px; border-radius: 7px; background: #2563eb; display: grid; place-items: center; font-size: 14px; }
+  select, button { font: inherit; color: #fff; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.25); border-radius: 12px; padding: 10px 12px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  select { max-width: 52vw; appearance: none; -webkit-appearance: none; padding-right: 26px; background-image: linear-gradient(45deg, transparent 50%, #fff 50%), linear-gradient(135deg, #fff 50%, transparent 50%); background-position: calc(100% - 14px) 52%, calc(100% - 9px) 52%; background-size: 5px 5px; background-repeat: no-repeat; }
+  select option { color: #000; }
+  button.on { background: #facc15; color: #000; border-color: #facc15; }
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 18px 18px calc(18px + env(safe-area-inset-bottom)); text-align: center; background: linear-gradient(#0000, #000d 35%); }
+  .bar p { margin: 0 0 12px; font-size: 17px; line-height: 1.4; }
+  .bar small { display: block; color: #cbd5e1; font-size: 13px; margin-top: 8px; line-height: 1.45; }
+  .bar .row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .hide { display: none !important; }
+  .msg { position: fixed; inset: 0; display: grid; place-items: center; padding: 28px; text-align: center; background: #0b1220; }
+  .msg h1 { font-size: 21px; margin: 12px 0 8px; } .msg p { color: #cbd5e1; line-height: 1.5; margin: 6px 0 16px; }
+  .msg .ic { font-size: 44px; }
+</style>
+</head>
+<body>
+<video id="v" playsinline muted autoplay></video>
+<div class="frame" id="fr"><div><i></i><i></i><i></i><i></i></div></div>
+<div class="top">
+  <b><span>🔒</span>TahtaKilit</b>
+  <select id="cams" class="hide" aria-label="Kamera değiştir"></select>
+  <button id="torch" class="hide" aria-label="Fener">🔦</button>
+</div>
+<div class="bar">
+  <p id="st">Kamera açılıyor…</p>
+  <div class="row"><button id="back" class="hide">← Geri</button></div>
+  <small id="hint" class="hide"></small>
+</div>
+<div class="msg hide" id="msg"><div><div class="ic" id="mi">📷</div><h1 id="mh"></h1><p id="mp"></p><div class="row" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button id="retry">Tekrar dene</button><button id="back2" class="hide">← Geri</button></div></div></div>
+<script src="jsQR.js"></script>
+<script src="okut.js"></script>
+</body>
+</html>
