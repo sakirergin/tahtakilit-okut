@@ -11,3 +11,8 @@ Neden ayrı: telefon tarayıcıları canlı kamerayı yalnız https sayfalara ve
 - Kaynak: ana depodaki `server/public/okut/`. Değişiklik orada yapılır, buraya kopyalanır.
 
 jsQR: Apache-2.0 (jsQR-LICENSE.txt).
+
+## Deneme
+
+`t/` klasörü yalnız denemek içindir: `https://sakirergin.github.io/tahtakilit-okut/t/#u=DENEME.1.123456` karekodunu
+okuyucuyla okutunca "Deneme başarılı" sayfası açılır. Gerçek tahtaların karekodu her zaman okulun kendi sunucusunu gösterir.
