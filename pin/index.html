@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1f4fd1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TK PIN">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob: mediastream:; connect-src 'self'; manifest-src 'self'">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>TahtaKilit PIN</title>
+<style>
+  :root { --brand: #1f4fd1; --ink: #142033; --muted: #66718a; --line: #e3e7ef; --ok: #12895a; --bad: #c53030; }
+  * { box-sizing: border-box; } html, body { margin: 0; }
+  body { font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: #f3f5fa; min-height: 100vh; }
+  header { background: linear-gradient(135deg, #1b3a8f, #2752d6); color: #fff; padding: calc(14px + env(safe-area-inset-top)) 18px 16px; }
+  header h1 { margin: 0; font-size: 20px; } header div { opacity: .85; font-size: 13px; margin-top: 2px; }
+  main { padding: 16px; max-width: 520px; margin: 0 auto; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 12px; }
+  .btn { display: block; width: 100%; border: 1px solid #d7dce7; background: #fff; color: var(--ink); font: inherit; font-weight: 600; padding: 13px; border-radius: 12px; margin-top: 8px; }
+  .btn.pri { background: var(--brand); border-color: var(--brand); color: #fff; } .big { font-size: 18px; padding: 18px; }
+  .muted { color: var(--muted); font-size: 14px; } .hide { display: none !important; }
+  select, input { width: 100%; font: inherit; padding: 12px; border: 1px solid #d7dce7; border-radius: 12px; background: #fff; margin-top: 6px; }
+  input.code { font-size: 28px; letter-spacing: 8px; text-align: center; font-variant-numeric: tabular-nums; }
+  .pin { font-size: 56px; font-weight: 800; letter-spacing: 6px; text-align: center; color: var(--brand); font-variant-numeric: tabular-nums; margin: 8px 0; }
+  .ok { color: var(--ok); } .warn { background: #fff6e6; border-color: #f3cf8e; }
+  .cam { position: fixed; inset: 0; background: #000; z-index: 10; display: flex; flex-direction: column; }
+  .cam video { flex: 1; width: 100%; object-fit: cover; }
+  .cam .fr { position: absolute; left: 50%; top: 45%; width: 66vmin; height: 66vmin; transform: translate(-50%, -50%); border: 3px solid rgba(255,255,255,.85); border-radius: 18px; box-shadow: 0 0 0 9999px rgba(0,0,0,.35); }
+  .cam .bar { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 16px calc(18px + env(safe-area-inset-bottom)); color: #fff; text-align: center; background: linear-gradient(transparent, rgba(0,0,0,.7)); }
+  .cam .bar .btn { background: rgba(255,255,255,.15); color: #fff; border-color: rgba(255,255,255,.3); }
+  ol { padding-left: 20px; margin: 6px 0; } li { margin: 4px 0; }
+</style>
+</head>
+<body>
+<header><h1>🔑 TahtaKilit PIN</h1><div id="who">İnternetsiz tahta açma</div></header>
+<main id="app"></main>
+<div class="cam hide" id="cam"><video id="v" playsinline muted autoplay></video><div class="fr"></div>
+  <div class="bar"><div id="st">Tahtadaki karekodu çerçeveye getirin</div><button class="btn" id="camX">Vazgeç</button></div></div>
+<script src="jsQR.js"></script>
+<script src="pin.js"></script>
+</body>
+</html>

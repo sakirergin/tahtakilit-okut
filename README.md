@@ -16,3 +16,10 @@ jsQR: Apache-2.0 (jsQR-LICENSE.txt).
 
 `t/` klasörü yalnız denemek içindir: `https://sakirergin.github.io/tahtakilit-okut/t/#u=DENEME.1.123456` karekodunu
 okuyucuyla okutunca "Deneme başarılı" sayfası açılır. Gerçek tahtaların karekodu her zaman okulun kendi sunucusunu gösterir.
+
+## pin/ — İnternetsiz PIN uygulaması
+
+`https://sakirergin.github.io/tahtakilit-okut/pin/` — telefona kaydedilen (ana ekrana eklenen) küçük uygulama. Okulun
+öğretmen uygulamasındaki **Ben → İnternetsiz PIN uygulaması** bu sayfayı `#e=…` ile açar; içinde yalnız öğretmenin tahta
+anahtarları (her tahta için ayrı) vardır. Sayfa hiçbir yere istek atmaz; anahtarlar yalnız telefonda durur. Ana bilgisayar
+kapalıyken de açılır: tahtadaki "PIN ile aç" karekodunu okur (ya da soru kodu yazılır) ve 6 haneli PIN'i verir.
